@@ -2,9 +2,11 @@
  * Builds the static social share card (1200x630) with the local Chrome install.
  * Run with: node scripts/og.mjs   →  frontend/public/og.png
  */
+import fs from "node:fs";
 import puppeteer from "puppeteer-core";
 
 const CHROME = "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
+const logo = fs.readFileSync("frontend/public/logo-mark.png").toString("base64");
 
 const html = `<!doctype html><html><head><meta charset="utf-8" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,7 +19,8 @@ const html = `<!doctype html><html><head><meta charset="utf-8" />
   .g2{position:absolute;width:620px;height:620px;left:-160px;bottom:-300px;border-radius:50%;background:radial-gradient(circle,rgba(139,123,255,.18),transparent 65%)}
   .wrap{position:relative;padding:78px 90px;height:100%;display:flex;flex-direction:column;justify-content:space-between}
   .top{display:flex;align-items:center;gap:18px}
-  .mark{width:76px;height:76px;border-radius:20px;border:1px solid rgba(110,247,196,.45);background:rgba(110,247,196,.10);display:grid;place-items:center;font-family:Sora;font-weight:700;font-size:30px;color:#6ef7c4;letter-spacing:-1px}
+  .mark{width:80px;height:80px;display:grid;place-items:center}
+  .mark img{width:80px;height:80px;object-fit:contain}
   .role{font-family:'JetBrains Mono',monospace;font-size:15px;letter-spacing:.24em;text-transform:uppercase;color:rgba(232,234,241,.45)}
   h1{font-family:Sora;font-size:64px;line-height:1.04;letter-spacing:-.04em;font-weight:600;margin-top:30px;max-width:760px}
   h1 span{color:#6ef7c4}
@@ -30,7 +33,7 @@ const html = `<!doctype html><html><head><meta charset="utf-8" />
 <div class="grid"></div><div class="g1"></div><div class="g2"></div>
 <div class="wrap">
   <div>
-    <div class="top"><div class="mark">KY</div><div class="role">Full Stack Developer<br/>Delhi, India</div></div>
+    <div class="top"><div class="mark"><img src="data:image/png;base64,${logo}" alt="" /></div><div class="role">Full Stack Developer<br/>Delhi, India</div></div>
     <h1>I build web products<br/>that <span>ship, scale</span><br/>and sell.</h1>
     <p class="sub">Freelance full stack developer — React, Next.js, Node and PostgreSQL. One senior person, the whole build.</p>
   </div>

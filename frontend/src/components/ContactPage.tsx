@@ -29,9 +29,9 @@ export default function ContactPage() {
         <section className="relative overflow-hidden border-b border-ink/20 bg-ink text-chalk">
           <div
             aria-hidden
-            className="pointer-events-none absolute -right-10 top-1/2 hidden -translate-y-1/2 select-none font-display text-[18rem] font-semibold leading-none tracking-[-0.08em] text-white/[0.025] lg:block"
+            className="pointer-events-none absolute -right-8 top-1/2 hidden -translate-y-1/2 select-none opacity-[0.07] lg:block"
           >
-            KY
+            <img src="/logo-mark.png" alt="" width="360" height="360" className="h-[22rem] w-[22rem] object-contain" />
           </div>
 
           <div className="shell relative py-12 sm:py-16 lg:py-20">

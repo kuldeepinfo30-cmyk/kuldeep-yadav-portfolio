@@ -33,7 +33,7 @@ export default function Hero() {
       </div>
 
       <div className="shell relative z-10">
-        <div className="flex min-h-[calc(100vh-72px)] min-h-[calc(100svh-72px)] items-center py-14 sm:py-16">
+        <div className="flex items-center py-12 sm:min-h-[calc(100vh-72px)] sm:min-h-[calc(100svh-72px)] sm:py-16">
           <div className="w-full max-w-[760px] [text-shadow:0_1px_22px_rgba(0,0,0,0.45)]">
             <p className="hero-rise hero-d1 font-display text-[clamp(1.25rem,2vw,1.6rem)] font-normal tracking-[-0.02em] text-chalk/55">
               Hi, I am
@@ -86,14 +86,14 @@ export default function Hero() {
       </div>
 
       <div className="relative z-10 border-t border-white/10 bg-ink/40 backdrop-blur-[2px]">
-        <div className="shell grid gap-6 py-7 sm:py-8 lg:grid-cols-12 lg:items-start lg:gap-10">
-          <p className="max-w-[62ch] text-[13px] leading-[1.8] text-chalk/55 lg:col-span-7 sm:text-[14px]">
+        <div className="shell grid grid-cols-[minmax(0,1fr)_auto] items-center gap-5 py-5 sm:grid-cols-12 sm:items-start sm:gap-6 sm:py-8 lg:gap-10">
+          <p className="max-w-[62ch] text-[12.5px] leading-[1.7] text-chalk/55 sm:col-span-7 sm:text-[14px] sm:leading-[1.8]">
             <span className="font-medium text-chalk">Four builds, documented end to end.</span> Interface,
             relational data, authentication, payments and deployment — with the build notes written into
             each case study.
           </p>
-          <div className="flex items-end justify-between gap-5 lg:col-span-5 lg:justify-end">
-            <div className="text-right">
+          <div className="flex items-center gap-5 sm:items-end sm:justify-end lg:col-span-5">
+            <div className="hidden text-right sm:block">
               <p className="font-mono text-[7.5px] uppercase tracking-[0.14em] text-chalk/30">Scroll</p>
               <p className="mt-1 text-[11px] text-chalk/55">About the practice</p>
             </div>

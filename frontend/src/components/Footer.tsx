@@ -13,9 +13,13 @@ export default function Footer() {
         <div className="flex flex-col gap-8 py-10 sm:flex-row sm:items-end sm:justify-between sm:py-12">
           <div>
             <a href={home} className="flex items-center gap-3" aria-label="Kuldeep Yadav, back to top">
-              <span className="grid h-9 w-9 place-items-center border border-chalk/30 font-display text-[12px] font-semibold text-chalk">
-                KY
-              </span>
+              <img
+                src="/logo-mark.png"
+                alt=""
+                width="44"
+                height="44"
+                className="h-10 w-10 shrink-0 object-contain"
+              />
               <span>
                 <span className="block text-[14px] font-semibold leading-tight tracking-[-0.02em] text-chalk">
                   Kuldeep Yadav

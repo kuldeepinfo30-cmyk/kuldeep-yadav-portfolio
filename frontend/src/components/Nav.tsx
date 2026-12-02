@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
 import { profile } from "../data/content";
 import { useScrolled } from "../lib/hooks";
 
@@ -13,7 +12,6 @@ const links = [
 
 export default function Nav() {
   const scrolled = useScrolled(12);
-  const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
   const isContactPage = window.location.pathname.replace(/\/+$/, "") === "/contact";
   const hrefFor = (id: string) => (isContactPage ? (id === "top" ? "/" : "/#" + id) : "#" + id);
@@ -36,13 +34,6 @@ export default function Nav() {
     return () => obs.disconnect();
   }, [isContactPage]);
 
-  useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [open]);
-
   return (
     <header
       className={
@@ -50,15 +41,19 @@ export default function Nav() {
         (scrolled ? "border-b border-white/10" : "border-b border-transparent")
       }
     >
-      <div className="shell flex h-[72px] items-center justify-between">
+      <div className="shell flex h-[72px] items-center justify-between gap-3">
         <a
           href={isContactPage ? "/" : "#top"}
-          className="group flex items-center gap-3"
+          className="group flex shrink-0 items-center gap-3"
           aria-label="Kuldeep Yadav, home"
         >
-          <span className="grid h-8 w-8 place-items-center border border-chalk/35 font-display text-[11px] font-semibold tracking-[-0.02em] text-chalk transition-colors group-hover:border-chalk group-hover:bg-chalk group-hover:text-ink">
-            KY
-          </span>
+          <img
+            src="/logo-mark.png"
+            alt=""
+            width="40"
+            height="40"
+            className="h-9 w-9 shrink-0 object-contain sm:h-10 sm:w-10"
+          />
           <span className="hidden sm:block">
             <span className="block text-[12px] font-semibold leading-tight tracking-[-0.01em] text-chalk">
               Kuldeep Yadav
@@ -69,7 +64,10 @@ export default function Nav() {
           </span>
         </a>
 
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Main">
+        <nav
+          className="flex items-center gap-3.5 sm:gap-6 md:gap-8"
+          aria-label="Main"
+        >
           {links.map((l) => {
             const on = active === l.id;
             return (
@@ -78,7 +76,7 @@ export default function Nav() {
                 href={hrefFor(l.id)}
                 aria-current={on ? "true" : undefined}
                 className={
-                  "relative py-2 text-[12px] leading-none transition-colors " +
+                  "relative py-2 text-[10.5px] leading-none transition-colors sm:text-[11.5px] md:text-[12px] " +
                   (on ? "text-chalk" : "text-chalk/55 hover:text-chalk")
                 }
               >
@@ -94,62 +92,12 @@ export default function Nav() {
           })}
         </nav>
 
-        <div className="flex items-center gap-2">
-          <a
-            href={isContactPage ? "mailto:" + profile.email : "/contact"}
-            className="hidden rounded-full bg-chalk px-5 py-2.5 text-[11px] font-medium leading-none text-ink transition-colors hover:bg-accent hover:text-white sm:inline-flex"
-          >
-            {isContactPage ? "Email me" : "Contact me"}
-          </a>
-          <button
-            onClick={() => setOpen((v) => !v)}
-            className="grid h-10 w-10 place-items-center border border-white/15 text-chalk md:hidden"
-            aria-label={open ? "Close menu" : "Open menu"}
-            aria-expanded={open}
-          >
-            {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-          </button>
-        </div>
-      </div>
-
-      <div
-        className={
-          "fixed inset-x-0 bottom-0 top-[72px] z-40 overflow-y-auto overscroll-contain bg-ink transition-[opacity,visibility] duration-300 md:hidden " +
-          (open ? "visible opacity-100" : "invisible opacity-0")
-        }
-      >
-        <nav className="shell flex min-h-full flex-col justify-between pb-10 pt-8" aria-label="Mobile">
-          <div>
-            {links.map((l, i) => (
-              <a
-                key={l.id}
-                href={hrefFor(l.id)}
-                onClick={() => setOpen(false)}
-                className="flex items-baseline justify-between border-b border-white/10 py-5"
-              >
-                <span className="font-display text-[clamp(2rem,8vw,3rem)] font-medium leading-none tracking-[-0.04em] text-chalk">
-                  {l.label}
-                </span>
-                <span className="font-mono text-[8px] tracking-[0.14em] text-chalk/30">
-                  0{i + 1}
-                </span>
-              </a>
-            ))}
-          </div>
-          <div>
-            <p className="font-mono text-[8px] uppercase tracking-[0.14em] text-chalk/30">
-              Available for select projects
-            </p>
-            <a
-              href={isContactPage ? "mailto:" + profile.email : "/contact"}
-              onClick={() => setOpen(false)}
-              className="mt-3 flex w-full items-center justify-between border border-chalk/30 px-4 py-4 text-[13px] text-chalk"
-            >
-              {isContactPage ? "Email me" : "Start a project"}
-              <ArrowUpRight className="h-4 w-4" />
-            </a>
-          </div>
-        </nav>
+        <a
+          href={isContactPage ? "mailto:" + profile.email : "/contact"}
+          className="hidden shrink-0 rounded-full bg-chalk px-5 py-2.5 text-[11px] font-medium leading-none text-ink transition-colors hover:bg-accent hover:text-white sm:inline-flex"
+        >
+          {isContactPage ? "Email me" : "Contact me"}
+        </a>
       </div>
     </header>
   );

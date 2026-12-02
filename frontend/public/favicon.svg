@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" fill="#111110"/>
-  <rect x="6.5" y="6.5" width="51" height="51" fill="none" stroke="#efeeea" stroke-opacity=".35"/>
-  <text x="32" y="41" font-family="Inter Tight, Inter, system-ui, sans-serif" font-size="23" font-weight="600" letter-spacing="-1" fill="#efeeea" text-anchor="middle">KY</text>
-</svg>
