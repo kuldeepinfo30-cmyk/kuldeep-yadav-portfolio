@@ -116,8 +116,9 @@ address that owns the Resend account.
 ## Deploying to Vercel
 
 1. Import the repository into Vercel.
-2. Keep the project root at the repository root — `vercel.json` already points
-   the build at `frontend/` and the function at `api/contact.ts`.
+2. Keep the project root at the repository root. `vite.config.ts` builds the UI
+   from `frontend/`, and `vercel.json` handles the `/contact` route and the
+   `api/contact.ts` function.
 3. Add `RESEND_API_KEY`, `CONTACT_TO` and `CONTACT_FROM` under
    **Project Settings → Environment Variables**.
 4. Deploy.
