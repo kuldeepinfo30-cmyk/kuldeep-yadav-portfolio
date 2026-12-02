@@ -6,6 +6,7 @@ products end to end — the interface, the API, the data model and the deploymen
 This repository is my personal portfolio: a fast, accessible single-page site
 with selected case studies, an interactive stack map and a working project
 enquiry form.
+Live Link- https://kuldeep-yadav-portfolio-gamma.vercel.app/
 
 ![Kuldeep Yadav portfolio — hero section](docs/preview.png)
 
