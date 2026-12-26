@@ -15,7 +15,7 @@ export default function SkillDossier({
           <p className="font-mono text-[8.5px] uppercase tracking-[0.14em] text-accent">
             Fig. 01 / Interactive index
           </p>
-          <span className="font-mono text-[8.5px] uppercase tracking-[0.14em] text-ink/30">08 nodes</span>
+          <span className="font-mono text-[8.5px] uppercase tracking-[0.14em] text-ink/30">Core tools</span>
         </div>
         <h3 className="mt-4 font-display text-[clamp(1.8rem,2.3vw,2.35rem)] leading-[1.02] tracking-[-0.02em] text-ink">
           The stack, as a system.

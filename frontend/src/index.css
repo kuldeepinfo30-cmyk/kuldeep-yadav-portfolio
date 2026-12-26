@@ -25,6 +25,12 @@
     scroll-padding-top: 88px;
   }
 
+  @media (max-width: 767px) {
+    html {
+      scroll-padding-top: 124px;
+    }
+  }
+
   body {
     margin: 0;
     background: var(--paper);

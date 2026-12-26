@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { about, process, services } from "../data/content";
 import { Reveal } from "../lib/hooks";
+import AboutVideos from "./AboutVideos";
 
 export default function About() {
   return (
@@ -65,6 +66,10 @@ export default function About() {
         </div>
 
         <Reveal>
+          <AboutVideos />
+        </Reveal>
+
+        <Reveal>
           <div className="mt-9 sm:mt-10">
             <div className="flex items-baseline justify-between gap-4 border-b border-ink/30 pb-3">
               <h3 className="font-mono text-[8.5px] uppercase tracking-[0.14em] text-ink/45">
@@ -103,7 +108,7 @@ export default function About() {
         </Reveal>
 
         <Reveal delay={80}>
-          <div className="dark-band mt-8 grid gap-7 p-6 sm:grid-cols-2 sm:p-8 lg:grid-cols-4 lg:gap-8">
+          <div data-nav-dark className="dark-band mt-8 grid gap-7 p-6 sm:grid-cols-2 sm:p-8 lg:grid-cols-4 lg:gap-8">
             {process.map((p) => (
               <div key={p.step} className="border-t border-white/15 pt-3">
                 <div className="flex items-baseline justify-between gap-3">

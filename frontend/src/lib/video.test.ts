@@ -24,6 +24,13 @@ describe("videoSource", () => {
     });
   });
 
+  it("plays a local file from public/ natively", () => {
+    expect(videoSource("/videos/intro.mp4")).toEqual({
+      kind: "file",
+      src: "/videos/intro.mp4",
+    });
+  });
+
   it("keeps an unknown provider as an embed", () => {
     expect(videoSource("https://example.com/embed/1")).toEqual({
       kind: "iframe",

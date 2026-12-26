@@ -1,10 +1,10 @@
-import { ArrowDown, Mail } from "lucide-react";
-import { profile } from "../data/content";
+import { ArrowDown } from "lucide-react";
 
 export default function Hero() {
   return (
     <section
       id="top"
+      data-nav-dark
       className="relative isolate overflow-hidden bg-ink pt-[72px] text-chalk"
       aria-labelledby="hero-title"
     >
@@ -15,7 +15,7 @@ export default function Hero() {
         <div className="absolute inset-0 bg-[radial-gradient(70%_60%_at_78%_20%,rgba(198,71,30,0.16),transparent_62%)]" />
         {/* The mask lives on the wrapper so the slow zoom happens inside a
             fixed frame — the soft vignette stays put while the portrait drifts. */}
-        <div className="portrait-in absolute right-[-8%] top-[9%] w-[74%] [mask-image:radial-gradient(ellipse_at_center,black_32%,transparent_78%)] sm:right-0 sm:top-0 sm:w-[58%] lg:top-0 lg:w-[54%]">
+        <div className="portrait-in absolute right-[-14%] top-[5%] w-[88%] [mask-image:radial-gradient(ellipse_at_center,black_32%,transparent_78%)] sm:right-0 sm:top-0 sm:w-[58%] lg:top-0 lg:w-[54%]">
           <img
             src="/kuldeep-yadav.jpg"
             alt="Portrait of Kuldeep Yadav"
@@ -28,58 +28,35 @@ export default function Hero() {
           />
         </div>
         <div className="absolute inset-0 bg-ink/45" />
-        <div className="absolute inset-0 bg-gradient-to-r from-ink/85 via-ink/55 to-transparent sm:from-ink/80 sm:via-ink/45 lg:from-ink/85 lg:via-ink/35" />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink/95 via-ink/70 to-ink/20 sm:from-ink/80 sm:via-ink/45 sm:to-transparent lg:from-ink/85 lg:via-ink/35" />
         <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-ink/40" />
       </div>
 
       <div className="shell relative z-10">
         <div className="flex items-center py-12 sm:min-h-[calc(100vh-72px)] sm:min-h-[calc(100svh-72px)] sm:py-16">
-          <div className="w-full max-w-[760px] [text-shadow:0_1px_22px_rgba(0,0,0,0.45)]">
-            <p className="hero-rise hero-d1 font-display text-[clamp(1.25rem,2vw,1.6rem)] font-normal tracking-[-0.02em] text-chalk/55">
+          <div className="w-full max-w-[860px] [text-shadow:0_1px_22px_rgba(0,0,0,0.45)]">
+            <p className="hero-rise hero-d1 font-display text-[clamp(1.4rem,2.3vw,1.9rem)] font-normal tracking-[-0.02em] text-chalk/60">
               Hi, I am
             </p>
 
             <h1
               id="hero-title"
-              className="hero-rise hero-d2 mt-2 font-display text-[clamp(3.6rem,7.8vw,7rem)] font-semibold leading-[0.84] tracking-[-0.065em] text-chalk"
+              className="hero-rise hero-d2 mt-2 font-display text-[clamp(4.2rem,9.8vw,8.6rem)] font-semibold leading-[0.84] tracking-[-0.065em] text-chalk"
             >
               Kuldeep
               <br />
               Yadav<span className="text-accent">.</span>
             </h1>
 
-            <p className="hero-rise hero-d3 mt-6 text-[clamp(1.05rem,2vw,1.5rem)] font-normal tracking-[-0.025em] text-chalk/60">
+            <p className="hero-rise hero-d3 mt-6 text-[clamp(1.25rem,2.5vw,1.95rem)] font-normal tracking-[-0.025em] text-chalk/70">
               Full-stack developer
             </p>
 
-            <p className="hero-rise hero-d4 mt-5 max-w-[52ch] text-[13px] leading-[1.8] text-chalk/65 sm:text-[14px]">
+            <p className="hero-rise hero-d4 mt-5 max-w-[58ch] text-[14px] leading-[1.85] text-chalk/70 sm:text-[16px]">
               I build web products end to end — the interface, the API, the database and the
               deployment. I work solo from Delhi, so the person you brief is the person who designs,
               builds and ships it — one developer accountable for the whole build.
             </p>
-
-            <div className="hero-rise hero-d5 mt-8 flex flex-wrap items-center gap-3">
-              <a
-                href="#work"
-                className="inline-flex items-center gap-2 rounded-full bg-chalk px-6 py-3 text-[11px] font-medium leading-none text-ink transition-colors hover:bg-accent hover:text-white"
-              >
-                View selected projects <ArrowDown className="h-3.5 w-3.5" />
-              </a>
-              <a
-                href={"mailto:" + profile.email}
-                className="inline-flex items-center gap-2 rounded-full border border-white/30 px-6 py-3 text-[11px] font-medium leading-none text-chalk backdrop-blur-sm transition-colors hover:border-chalk hover:bg-chalk hover:text-ink"
-              >
-                <Mail className="h-3.5 w-3.5" /> Email me
-              </a>
-            </div>
-
-            <div className="hero-rise hero-d6 mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[8px] uppercase tracking-[0.12em] text-chalk/40">
-              <span>One developer</span>
-              <span className="h-3 w-px bg-white/15" />
-              <span>Delhi, India</span>
-              <span className="h-3 w-px bg-white/15" />
-              <span>Working worldwide</span>
-            </div>
           </div>
 
         </div>

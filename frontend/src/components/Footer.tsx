@@ -8,7 +8,7 @@ export default function Footer() {
   const realSocials = profile.socials.filter((s) => s.href && s.kind !== "email");
 
   return (
-    <footer className={`bg-ink text-chalk ${isContactPage ? "pb-0" : "pb-[68px] sm:pb-0"}`}>
+    <footer data-nav-dark className={`bg-ink text-chalk ${isContactPage ? "pb-0" : "pb-[68px] sm:pb-0"}`}>
       <div className="shell">
         <div className="flex flex-col gap-8 py-10 sm:flex-row sm:items-end sm:justify-between sm:py-12">
           <div>

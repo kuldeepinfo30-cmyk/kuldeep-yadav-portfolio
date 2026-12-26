@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowUp, ArrowUpRight, Mail } from "lucide-react";
 import Nav from "./components/Nav";
 import Hero from "./components/Hero";
 import About from "./components/About";
+import Education from "./components/Education";
 import Skills from "./components/Skills";
 import Work from "./components/Work";
 import Faq from "./components/Faq";
@@ -10,41 +11,6 @@ import Contact from "./components/Contact";
 import ContactPage from "./components/ContactPage";
 import Footer from "./components/Footer";
 import { profile } from "./data/content";
-
-function ScrollProgress() {
-  const bar = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    let frame = 0;
-    const paint = () => {
-      frame = 0;
-      const h = document.documentElement;
-      const max = h.scrollHeight - h.clientHeight;
-      const progress = max > 0 ? Math.min(1, h.scrollTop / max) : 0;
-      // Paint through the compositor: no React render on every scroll tick.
-      if (bar.current) bar.current.style.transform = "scaleX(" + progress + ")";
-    };
-    const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(paint);
-    };
-    paint();
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
-    return () => {
-      if (frame) cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-    };
-  }, []);
-
-  return (
-    <div
-      ref={bar}
-      className="fixed left-0 top-0 z-[80] h-[2px] w-full origin-left scale-x-0 bg-accent will-change-transform"
-      aria-hidden
-    />
-  );
-}
 
 function MobileCta() {
   const [show, setShow] = useState(false);
@@ -116,11 +82,11 @@ export default function App() {
       >
         Skip to content
       </a>
-      <ScrollProgress />
       <Nav />
       <main id="main">
         <Hero />
         <About />
+        <Education />
         <Skills />
         <Work />
         <Faq />

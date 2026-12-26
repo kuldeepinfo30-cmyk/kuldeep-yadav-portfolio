@@ -219,7 +219,7 @@ export default function Work() {
         </Reveal>
 
         <Reveal>
-          <div className="dark-band flex flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
+          <div data-nav-dark className="dark-band flex flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
             <div className="flex items-center gap-4 font-mono text-[8px] uppercase tracking-[0.14em] text-chalk/70">
               <span className="text-chalk">All projects</span>
               <span className="h-3 w-px bg-white/20" />

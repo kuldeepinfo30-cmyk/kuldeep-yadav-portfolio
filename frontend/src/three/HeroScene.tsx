@@ -99,6 +99,15 @@ const WEB: [number, number][] = [
   [1, 6],
   [2, 5],
   [4, 7],
+  [8, 2],
+  [8, 3],
+  [8, 7],
+  [9, 2],
+  [9, 10],
+  [10, 3],
+  [11, 0],
+  [11, 6],
+  [11, 5],
 ];
 
 function SkillNode({
@@ -398,7 +407,7 @@ export default function HeroScene({
               Interactive map unavailable
             </p>
             <p className="mx-auto mt-2 max-w-[28ch] text-[11px] leading-relaxed text-muted">
-              All eight tools are listed above. Enable WebGL to use the 3D stack map.
+              Every core tool is listed in the grid above. Enable WebGL to use the 3D stack map.
             </p>
           </div>
         </div>

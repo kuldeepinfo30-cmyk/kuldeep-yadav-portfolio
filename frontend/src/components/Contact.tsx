@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ArrowUpRight, Check, Loader2 } from "lucide-react";
 import { profile } from "../data/content";
 import { Reveal } from "../lib/hooks";
+import SocialLinks from "./SocialLinks";
 
 type Status = "idle" | "sending" | "sent" | "draft" | "limited" | "error";
 
@@ -377,27 +378,23 @@ export default function Contact({ compact = false }: { compact?: boolean }) {
           </div>
         </Reveal>
 
-        <Reveal>
-          <div className="mx-auto mt-6 grid max-w-[900px] gap-4 border-t border-ink/25 pt-4 text-[11.5px] text-ink/55 sm:grid-cols-3">
-            <p>
-              <span className="block font-mono text-[8.5px] uppercase tracking-[0.12em] text-ink/40">Email</span>
-              <a href={"mailto:" + profile.email} className="mt-1 block break-all font-medium text-ink/75 hover:text-accent">
-                {profile.email}
-              </a>
-            </p>
-            <p>
-              <span className="block font-mono text-[8.5px] uppercase tracking-[0.12em] text-ink/40">Based in</span>
-              <span className="mt-1 block text-ink/70">{profile.location}</span>
-            </p>
-            <p>
-              <span className="block font-mono text-[8.5px] uppercase tracking-[0.12em] text-ink/40">Availability</span>
-              <span className="mt-1 flex items-center gap-1.5 text-ink/70">
-                <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-                {profile.availability}
-              </span>
-            </p>
-          </div>
-        </Reveal>
+        {!compact && (
+          <Reveal>
+            <div className="mx-auto mt-8 max-w-[900px] border-t border-ink/25 pt-5">
+              <div className="flex items-baseline justify-between gap-4 border-b border-ink/20 pb-3">
+                <h3 className="text-[11px] font-bold uppercase tracking-[0.12em] text-ink">Direct lines</h3>
+                <span className="font-mono text-[8px] uppercase tracking-[0.14em] text-ink/30">
+                  {String(profile.socials.length).padStart(2, "0")} channels
+                </span>
+              </div>
+              <p className="mt-3 max-w-[62ch] text-[11.5px] leading-relaxed text-muted">
+                Prefer email, WhatsApp or a social profile? Every direct line is here — pick whichever
+                is easiest for you, and the message reaches me directly.
+              </p>
+              <SocialLinks className="mt-4 sm:grid-cols-2" />
+            </div>
+          </Reveal>
+        )}
 
         {!compact && (
           <Reveal>

@@ -25,8 +25,11 @@ export default function ContactPage() {
       </a>
       <Nav />
 
-      <main id="main" className="pt-[72px]">
-        <section className="relative overflow-hidden border-b border-ink/20 bg-ink text-chalk">
+      <main id="main">
+        <section
+          data-nav-dark
+          className="relative overflow-hidden border-b border-ink/20 bg-ink pt-[72px] text-chalk"
+        >
           <div
             aria-hidden
             className="pointer-events-none absolute -right-8 top-1/2 hidden -translate-y-1/2 select-none opacity-[0.07] lg:block"

@@ -41,7 +41,6 @@ export const profile = {
   location: "Delhi, India",
   timezone: "IST (UTC+5:30)",
   email: "kuldeepinfo30@gmail.com",
-  phone: "",
   availability: "Available for select projects",
   /**
    * Real links only. Fiverr, Upwork and WhatsApp request a handle by email
@@ -80,8 +79,12 @@ export const profile = {
     },
     {
       label: "WhatsApp",
-      href: "https://wa.me/kulinfo30",
-      handle: "kulinfo30",
+      href:
+        "https://wa.me/919838019844?text=" +
+        encodeURIComponent(
+          "Hi Kuldeep, I saw your portfolio.\nMy name: \nWhat I need: \nTimeline: \nBudget (optional): ",
+        ),
+      handle: "Chat on WhatsApp",
       kind: "whatsapp",
     },
   ] as SocialLink[],
@@ -115,6 +118,105 @@ export const about = {
     },
   ],
 };
+
+export type EducationItem = {
+  level: string;
+  field?: string;
+  institution: string;
+  location?: string;
+  score: string;
+};
+
+export const education: EducationItem[] = [
+  {
+    level: "Class 10th",
+    institution: "CRTSVM School",
+    score: "87%",
+  },
+  {
+    level: "Class 12th",
+    institution: "CRTSVM School",
+    score: "85%",
+  },
+  {
+    level: "B.Tech",
+    field: "Computer Science and Information Technology",
+    institution: "AKTU — Dr. A.P.J. Abdul Kalam Technical University",
+    location: "Lucknow, Uttar Pradesh",
+    score: "7.5 CGPA",
+  },
+];
+
+export type CertificationItem = {
+  title: string;
+  issuer: string;
+  date: string;
+  summary: string;
+  credentialId?: string;
+  url: string;
+};
+
+export const certifications: CertificationItem[] = [
+  {
+    title: "Frontend Developer (React)",
+    issuer: "HackerRank",
+    date: "Nov 2026",
+    summary: "Passed the HackerRank role certification test for React front-end development.",
+    credentialId: "5896BBAB4089",
+    url: "https://www.hackerrank.com/certificates/5896bbab4089",
+  },
+];
+
+export type WorkExperienceItem = {
+  role: string;
+  organization: string;
+  period: string;
+  points: string[];
+};
+
+export const workExperience: WorkExperienceItem[] = [
+  {
+    role: "Web Developer",
+    organization: "Freelance & local projects · Delhi",
+    period: "2024 — Present · 2 years",
+    points: [
+      "Built a college CRM portal with separate admin and student panels — student records, admissions and daily updates handled from one place.",
+      "Designed and developed a restaurant website with menu, gallery and enquiry flow, tuned to load quickly on phones.",
+      "Worked on a job recruitment and hiring platform covering job listings, candidate profiles and recruiter-side management.",
+      "Handled these builds end to end — frontend, database, testing and deployment — with direct updates to the people using them.",
+    ],
+  },
+  {
+    role: "Web Developer Intern",
+    organization: "AICTE Full Stack Web Developer Internship",
+    period: "Oct 2024 – Dec 2024",
+    points: [
+      "Built full-stack web features with HTML, CSS, React and MongoDB — 90% of the project milestones landed on time.",
+      "Worked in a team following agile practices, which sharpened how I explain technical decisions and solve problems together.",
+    ],
+  },
+];
+
+export type VideoItem = {
+  title: string;
+  description: string;
+  /**
+   * A local clip in public/, e.g. "/videos/intro.mp4" — plays right in the browser.
+   * YouTube / Vimeo links also work.
+   */
+  url: string;
+  /** Optional thumbnail in public/, e.g. "/videos/intro.jpg". */
+  thumbnail?: string;
+  /** Optional length label, e.g. "0:45". */
+  duration?: string;
+};
+
+/**
+ * Short videos for the About section.
+ * To publish one: drop the file in frontend/public/videos/ and add an entry here,
+ * e.g. { title: "Who I am", description: "30-second intro", url: "/videos/intro.mp4" }.
+ */
+export const videos: VideoItem[] = [];
 
 export const experience = [
   {
@@ -284,6 +386,42 @@ export const heroSkills: HeroSkill[] = [
       { name: "Deploy workflow", note: "containers + env parity" },
       { name: "Handover", note: "one-command setup" },
     ],
+  },
+  {
+    name: "Java",
+    group: "Language",
+    color: "#8a5a2e",
+    position: [-0.35, 2.0, 0.15],
+    summary:
+      "Strongly typed, object-oriented language I use for backend fundamentals and structured problem solving.",
+    usedIn: [{ name: "Core Java", note: "OOP, collections and problem solving" }],
+  },
+  {
+    name: "Python",
+    group: "Language",
+    color: "#2f6b5e",
+    position: [-0.1, -2.05, 0.2],
+    summary:
+      "Readable language I use for scripts, automation and small backend services.",
+    usedIn: [{ name: "Scripts & APIs", note: "automation, data handling and small services" }],
+  },
+  {
+    name: "SQL",
+    group: "Database",
+    color: "#46538f",
+    position: [1.6, -1.5, 0.3],
+    summary:
+      "The query language behind every relational database I work with — tables, joins and reports.",
+    usedIn: [{ name: "Database work", note: "schema design, joins and reporting queries" }],
+  },
+  {
+    name: "HTML / CSS",
+    group: "Interface",
+    color: "#b5562f",
+    position: [-2.2, -1.5, 0.2],
+    summary:
+      "The foundation of every interface: semantic structure, responsive layout and accessible styling.",
+    usedIn: [{ name: "Every build", note: "semantic markup and responsive layouts" }],
   },
 ];
 

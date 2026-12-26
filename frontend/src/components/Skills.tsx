@@ -1,24 +1,12 @@
 import { lazy, Suspense, useState } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, X } from "lucide-react";
 import { heroSkills, learning, type HeroSkill } from "../data/content";
+import { stackSkills, type StackSkill } from "../data/skills";
 import { Reveal, useOnScreen, useReducedMotion } from "../lib/hooks";
 import SceneBoundary from "./SceneBoundary";
 import SkillDossier from "./SkillDossier";
 
 const Scene = lazy(() => import("../three/HeroScene"));
-
-const marks: Record<string, string> = {
-  React: "Re",
-  TypeScript: "TS",
-  "Node.js": "No",
-  PostgreSQL: "Pg",
-  "Three.js": "3D",
-  "Next.js": "Nx",
-  Tailwind: "Tw",
-  Docker: "Dk",
-};
-
-const freelanceStack = ["MongoDB", "Express", "Stripe", "REST APIs", "Prisma"];
 
 const otherSkills = [
   "Git & GitHub",
@@ -40,6 +28,7 @@ const otherSkills = [
 export default function Skills() {
   const reduced = useReducedMotion();
   const [active, setActive] = useState<HeroSkill | null>(null);
+  const [openSkill, setOpenSkill] = useState<StackSkill | null>(null);
   const [sceneFocus, setSceneFocus] = useState(false);
   // Mount the three.js bundle only when the figure is close, then pause its
   // render loop as soon as it leaves the viewport.
@@ -56,9 +45,9 @@ export default function Skills() {
           <div className="section-head">
             <h2 className="boxed-title">Skills</h2>
             <p className="mx-auto max-w-[780px] text-[13.5px] leading-[1.85] text-muted sm:text-[15px]">
-              The tools I use to take a product from a written scope to a deployed release — plus the
-              practical stack that shows up in most freelance briefs. No percentage bars; select a node
-              to see where each core tool shipped.
+              The tools I use to take a product from a written scope to a deployed release. Click any
+              skill to see where it is used, what it is for, and its pros and cons — or select a node
+              in the map below to see where each core tool shipped.
             </p>
             <a href="#work" className="explore">
               Explore
@@ -71,82 +60,131 @@ export default function Skills() {
             <div className="flex items-baseline justify-between gap-4 border-b border-ink/30 pb-3">
               <h3 className="text-[11px] font-bold uppercase tracking-[0.12em] text-ink">Using now</h3>
               <span className="font-mono text-[8px] uppercase tracking-[0.14em] text-ink/30">
-                {String(heroSkills.length).padStart(2, "0")} core tools
+                {String(stackSkills.length).padStart(2, "0")} skills · click to open
               </span>
             </div>
-            <div className="grid grid-cols-2 border-l border-ink/20 sm:grid-cols-4">
-              {heroSkills.map((s, i) => (
-                <button
-                  key={s.name}
-                  type="button"
-                  onClick={() => select(s)}
-                  aria-pressed={active?.name === s.name}
-                  className={
-                    "group flex min-h-[132px] flex-col items-start justify-between border-b border-r border-ink/20 p-4 text-left transition-colors sm:min-h-[156px] sm:p-5 " +
-                    (active?.name === s.name ? "bg-ink text-chalk" : "hover:bg-chalk/60")
-                  }
-                >
-                  <span className="flex w-full items-start justify-between gap-2">
-                    <span
-                      className={
-                        "font-display text-[30px] font-medium leading-none tracking-[-0.05em] sm:text-[38px] " +
-                        (active?.name === s.name ? "text-chalk" : "text-ink")
-                      }
-                    >
-                      {marks[s.name] ?? s.name.slice(0, 2)}
+
+            {openSkill && (
+              <div id="skill-detail" className="mt-4 border border-ink/30 bg-chalk p-5 sm:p-6">
+                <div className="flex items-start justify-between gap-4">
+                  <div className="min-w-0">
+                    <p className="font-mono text-[8px] uppercase tracking-[0.14em] text-accent">
+                      {openSkill.group} / Selected
+                    </p>
+                    <h3 className="mt-2 font-display text-[30px] font-semibold leading-none tracking-[-0.04em] text-ink sm:text-[36px]">
+                      {openSkill.name}
+                    </h3>
+                    <p className="mt-3 max-w-[70ch] text-[12.5px] leading-[1.75] text-muted">
+                      {openSkill.summary}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setOpenSkill(null)}
+                    aria-label={"Close " + openSkill.name + " details"}
+                    className="grid h-8 w-8 shrink-0 place-items-center border border-ink/20 text-ink/50 transition-colors hover:border-ink hover:text-ink"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+
+                <div className="mt-5 grid gap-5 border-t border-ink/15 pt-4 sm:grid-cols-2 lg:grid-cols-4">
+                  <div>
+                    <p className="font-mono text-[8px] uppercase tracking-[0.14em] text-ink/40">
+                      Where it is used
+                    </p>
+                    <p className="mt-2 text-[11.5px] leading-relaxed text-ink/70">{openSkill.where}</p>
+                  </div>
+                  <div>
+                    <p className="font-mono text-[8px] uppercase tracking-[0.14em] text-ink/40">Purpose</p>
+                    <p className="mt-2 text-[11.5px] leading-relaxed text-ink/70">{openSkill.purpose}</p>
+                  </div>
+                  <div>
+                    <p className="font-mono text-[8px] uppercase tracking-[0.14em] text-ink/40">
+                      What you can do
+                    </p>
+                    <ul className="mt-2 space-y-1.5">
+                      {openSkill.canDo.map((item) => (
+                        <li key={item} className="flex gap-2 text-[11.5px] leading-relaxed text-ink/70">
+                          <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-ink/35" />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
+                    <div>
+                      <p className="font-mono text-[8px] uppercase tracking-[0.14em] text-ink/40">Pros</p>
+                      <ul className="mt-2 space-y-1.5">
+                        {openSkill.pros.map((item) => (
+                          <li key={item} className="flex gap-2 text-[11.5px] leading-relaxed text-ink/70">
+                            <span className="mt-px font-mono text-[10px] text-accent">+</span>
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div>
+                      <p className="font-mono text-[8px] uppercase tracking-[0.14em] text-ink/40">Cons</p>
+                      <ul className="mt-2 space-y-1.5">
+                        {openSkill.cons.map((item) => (
+                          <li key={item} className="flex gap-2 text-[11.5px] leading-relaxed text-ink/65">
+                            <span className="mt-px font-mono text-[10px] text-ink/40">−</span>
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            <div className="mt-4 grid grid-cols-2 border-l border-ink/20 sm:grid-cols-3 lg:grid-cols-6">
+              {stackSkills.map((s, i) => {
+                const on = openSkill?.name === s.name;
+                return (
+                  <button
+                    key={s.name}
+                    type="button"
+                    onClick={() => setOpenSkill(on ? null : s)}
+                    aria-pressed={on}
+                    className={
+                      "group flex min-h-[104px] flex-col items-start justify-between border-b border-r border-ink/20 p-3.5 text-left transition-colors sm:min-h-[116px] sm:p-4 " +
+                      (on ? "bg-ink text-chalk" : "hover:bg-chalk/60")
+                    }
+                  >
+                    <span className="flex w-full items-start justify-between gap-2">
+                      <span
+                        className={
+                          "font-display text-[15px] font-semibold leading-tight tracking-[-0.03em] sm:text-[16px] " +
+                          (on ? "text-chalk" : "text-ink")
+                        }
+                      >
+                        {s.name}
+                      </span>
+                      <span
+                        className={
+                          "font-mono text-[7px] uppercase tracking-[0.1em] " +
+                          (on ? "text-chalk/35" : "text-ink/30")
+                        }
+                      >
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
                     </span>
                     <span
                       className={
-                        "font-mono text-[7px] uppercase tracking-[0.1em] " +
-                        (active?.name === s.name ? "text-chalk/35" : "text-ink/30")
-                      }
-                    >
-                      0{i + 1}
-                    </span>
-                  </span>
-                  <span>
-                    <span
-                      className={
-                        "block text-[12px] font-semibold tracking-[-0.01em] " +
-                        (active?.name === s.name ? "text-chalk" : "text-ink")
-                      }
-                    >
-                      {s.name}
-                    </span>
-                    <span
-                      className={
-                        "mt-1 block font-mono text-[7px] uppercase tracking-[0.1em] " +
-                        (active?.name === s.name ? "text-chalk/40" : "text-ink/35")
+                        "block font-mono text-[7px] uppercase tracking-[0.1em] " +
+                        (on ? "text-chalk/45" : "text-ink/40")
                       }
                     >
                       {s.group}
                     </span>
-                  </span>
-                </button>
-              ))}
+                  </button>
+                );
+              })}
             </div>
           </Reveal>
-
-          <div className="mt-6 flex flex-col gap-3 border-t border-ink/20 pt-4 sm:flex-row sm:items-start sm:justify-between">
-            <div>
-              <p className="font-mono text-[8px] uppercase tracking-[0.14em] text-ink/40">
-                Also in the freelance stack
-              </p>
-              <p className="mt-1 text-[11px] leading-relaxed text-muted">
-                The five tools that appear most often in scoped client work.
-              </p>
-            </div>
-            <div className="flex max-w-[520px] flex-wrap gap-2 sm:justify-end">
-              {freelanceStack.map((s) => (
-                <span
-                  key={s}
-                  className="border border-ink/20 bg-chalk/50 px-2.5 py-1.5 font-mono text-[8px] uppercase tracking-[0.08em] text-ink/60"
-                >
-                  {s}
-                </span>
-              ))}
-            </div>
-          </div>
 
           <div className="mt-8 grid gap-8 sm:grid-cols-2">
             <Reveal>
@@ -259,7 +297,7 @@ export default function Skills() {
                 </div>
                 <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-4 p-4">
                   <span className="bg-chalk/80 px-2 py-1 font-mono text-[7px] uppercase tracking-[0.12em] text-ink/45 backdrop-blur-sm">
-                    Eight tools / twelve links
+                    {String(heroSkills.length).padStart(2, "0")} tools / connected map
                   </span>
                   <span className="hidden font-mono text-[7px] uppercase tracking-[0.12em] text-ink/25 sm:block">
                     Graphite / 01

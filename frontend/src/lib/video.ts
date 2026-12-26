@@ -4,9 +4,21 @@
  */
 export type VideoSource = { kind: "iframe" | "file"; src: string };
 
+const FILE_EXTENSIONS = [".mp4", ".webm", ".ogg", ".mov"];
+
+function isVideoFile(path: string): boolean {
+  const clean = path.split(/[?#]/)[0].toLowerCase();
+  return FILE_EXTENSIONS.some((ext) => clean.endsWith(ext));
+}
+
 export function videoSource(url: string): VideoSource | null {
   const value = url.trim();
   if (!value) return null;
+
+  // Local files in public/ (e.g. "/videos/intro.mp4") play natively, no embed needed.
+  if (!/^[a-z][a-z0-9+.-]*:/i.test(value)) {
+    return isVideoFile(value) ? { kind: "file", src: value } : null;
+  }
 
   let parsed: URL;
   try {
@@ -41,8 +53,7 @@ export function videoSource(url: string): VideoSource | null {
     if (id) return { kind: "iframe", src: "https://player.vimeo.com/video/" + id + "?autoplay=1" };
   }
 
-  const filePath = path.toLowerCase();
-  if ([".mp4", ".webm", ".ogg", ".mov"].some((ext) => filePath.endsWith(ext))) {
+  if (isVideoFile(value)) {
     return { kind: "file", src: value };
   }
 
